@@ -31,7 +31,7 @@ class RCAB(nn.Module):
     def forward(self, x):
         return x + self.module(x)
 
-
+## Attension residue
 class ResidualGroup(nn.Module):
     def __init__(self, num_features, num_rcab=3, reduction=16):
         super(ResidualGroup, self).__init__()
@@ -55,7 +55,7 @@ class RCANEncoder(nn.Module):
         x = self.rg(x)
         return self.pool(x), x
 
-
+##U-Net
 class UNetDecoder(nn.Module):
     """Standard U-Net decoder block"""
     def __init__(self, in_channels, out_channels):
@@ -194,7 +194,7 @@ def test_architecture():
 
     return model
 
-
+## Main Arch
 if __name__ == "__main__":
     model = test_architecture()
     print("\n" + "=" * 80)
